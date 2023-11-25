@@ -3,13 +3,11 @@ Supposing you already have your own `ArmorMaterial`(s) for your custom armor sui
 ```java
 // Register all boots made of materials that are not fire resistant.
 LeatheredBoots.registerLeatheredBoots(
-  ModLoader.MOD_ID, // Your mod id.
   YOUR_CUSTOM_ARMOR_MATERIAL
   // Other custom materials...
 );
 // Register all boots made of materials that are fire resistant.
 LeatheredBoots.registerLeatheredBoots(
-  ModLoader.MOD_ID, // Your mod id.
   true,
   YOUR_CUSTOM_ARMOR_MATERIAL
   // Other custom fire resistant materials...
