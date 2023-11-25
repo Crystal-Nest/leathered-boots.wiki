@@ -31,4 +31,10 @@ It's also possible to get all registered leathered boots by calling `getLeathere
 If you need to get the `ItemStack` default instance of one or all registered leathered boots, you can do all of the above, but with methods called `getLeatheredBootsStack` instead.
 
 ## `LeatheredArmorMaterial`
-TODO
+All `LeatheredBootsItem`s are actually made from a `LeatheredArmorMaterial` rather than a plain `ArmorMaterial`.  
+A `LeatheredArmorMaterial` is created simply by passing down another existing `ArmorMaterial` to copy its values.  
+When registering your leathered boots, you don't have to pass `LeatheredArmorMaterial`s, your already existing `ArmorMaterial`s will be just as good. Anyway, if you provide `ArmorMaterial`s, `LeatheredArmorMaterial`s are automatically created and used for the leathered boots.
+
+However, if you wish to save your custom `LeatheredArmorMaterial`s made from your custom `ArmorMaterial`s you can do so and use them when registering your leathered boots. `LeatheredArmorMaterial`s and `ArmorMaterial`s are interchangeable when registering leathered boots.
+
+Remember that you can always get back the `LeatheredArmorMaterial` from a `LeatheredBootsItem` by calling `getMaterial()`.
