@@ -1,5 +1,89 @@
+## General info
+It goes without saying that a player should be able to obtain your added leathered boots in someway.  
+That's where crafting recipes come into play!  
+In this page you will find anything you need to know to add leathered boots crafting/smithing recipes.  
+Feel free to skip if you don't want classic crafting/smithing recipes for your leathered boots.
+
+Every time below you see the string `custom_armor_material`, it must be replaced with the value returned by your custom `ArmorMaterial` `ArmorMaterial#getName()` method.
+
 ## Recipes
-TODO
+* **Crafting recipes**  
+  Crafting recipes are the classic and basic way to obtain the leathered version of your custom boots.  
+  Under `resources/data/leatheredboots/recipes/crafting/` add a `leathered_custom_armor_material_boots.json` file with the following content:  
+  ```jsonc
+  {
+    "type": "minecraft:crafting_shapeless",
+    "category": "equipment",
+    "group": "leathered_boots", // Add this only if you plan on not changing the ingredients below
+    "ingredients": [
+      {
+        "item": "modid:custom_boots" // Identifier of your custom boots
+      },
+      {
+        "item": "minecraft:leather_boots"
+      }
+    ],
+    "result": {
+      "item": "leatheredboots:leathered_custom_armor_material_boots"
+    }
+  }
+  ```
+* **Smithing recipes**  
+  Smithing recipes are useful when adding your mod in an already existing world, as they allow a player to not lose the enchantments on their boots if they decide to upgrade them to their leathered version.  
+  Under `resources/data/leatheredboots/recipes/smithing/` add a `leathered_custom_armor_material_boots.json` file with the following content:  
+  ```jsonc
+  {
+    "type": "minecraft:smithing",
+    "addition": {
+      "item": "minecraft:leather_boots"
+    },
+    "base": {
+      "item": "modid:custom_boots" // Identifier of your custom boots
+    },
+    "result": {
+      "item": "leatheredboots:leathered_custom_armor_material_boots"
+    }
+  }
+  ```
 
 ## Recipe book
-TODO
+Since Minecraft version 1.12, a recipe book has been added.  
+This is usually not very used in modded environments, but if you want to keep Vanilla style too you can add recipe book advancement to unlock the previously created crafting recipes.  
+If you followed thoroughly the previous section for the creation of crafting recipes, you can simply copy-paste the following JSON snippet into a file named `leathered_custom_armor_material_boots.json` under `resources/data/modid/advancements/` and only replace the placeholder values.  
+If instead you tweaked the crafting recipes, you will have to tweak the content of this snippet too, although the name and location of the file should remain unchanged.  
+```jsonc
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_leather_boots": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:leather_boots"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "modid:leathered_custom_armor_material_boots"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_leather_boots",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "modid:crafting/leathered_custom_armor_material_boots"
+    ]
+  }
+}
+```
