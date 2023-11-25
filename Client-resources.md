@@ -4,7 +4,7 @@ Since by registering new leathered boots you are creating new items in the game,
 Every time below you see the string `custom_armor_material`, it must be replaced with the value returned by your custom `ArmorMaterial` `ArmorMaterial#getName()` method.
 
 Leathered Boots provides a dyeable texture overlay for items (boots in inventory), however it fits with Vanilla texture shape only.  
-If your custom boots have the same texture shape as Vanilla, you can freely use the provided overlay, otherwise everywhere below you see a reference to `leatheredboots:item/leathered_boots_overlay`.
+If your custom boots have the same texture shape as Vanilla, you can freely use the provided overlay, otherwise everywhere below you see a reference to `leatheredboots:item/leathered_boots_overlay` you need to have your own dyeable overlay.
 
 Leathered Boots can't provide dyeable texture overlay for armors (boots being worn), however if your custom boots have a texture that fits the Vanilla shape of boots being worn, you can download and reuse TODO.
 
@@ -30,7 +30,7 @@ For each of your leathered boots added via the API, add a file called `leathered
 ```
 
 ## Item textures
-TODO (LB overlay)
+This is very easy, as you can just duplicate your already existing custom boots texture and put it under `resources/assets/leatheredboots/textures/item/` as `leathered_custom_armor_material_boots.png`.
 
 ## Armor textures
 TODO (LB overlay)
