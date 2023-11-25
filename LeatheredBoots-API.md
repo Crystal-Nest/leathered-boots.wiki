@@ -1,22 +1,22 @@
 ## `LeatheredBoots` class
-* `registerLeatheredBoots(String, boolean, ArmorMaterial)` / `registerLeatheredBoots(String, ArmorMaterial)`  
-  Creates and registers for a mod, specified by the mod id `String` parameter, a new `LeatheredBootsItem` made from the given `ArmorMaterial`.  
-  Returns the `ResourceLocation` (`Identifier` on Fabric) used in the API to store the item if the registration was successful, `null` otherwise.  
+* `registerLeatheredBoots(boolean, ArmorMaterial)` / `registerLeatheredBoots(ArmorMaterial)`  
+  Creates and registers a new `LeatheredBootsItem` made from the given `ArmorMaterial`.  
+  Returns the `ResourceLocation` (`Identifier` on Fabric) if the registration was successful, `null` otherwise.  
   The optional `boolean` parameter indicates whether the boots should be fire resistant (like netherite ones), defaults to `false`.
 
-* `registerLeatheredBoots(String, boolean, List<ArmorMaterial>)` / `registerLeatheredBoots(String, List<ArmorMaterial>)`  
-  Creates and registers for a mod, specified by the mod id `String` parameter, as many new `LeatheredBootsItem` as given `ArmorMaterial`s.  
-  Returns a `List<ResourceLocation>` (`List<Identifier>` on Fabric) with all the keys used in the API to store the successfully registered items.  
+* `registerLeatheredBoots(boolean, List<ArmorMaterial>)` / `registerLeatheredBoots(List<ArmorMaterial>)`  
+  Creates and registers as many new `LeatheredBootsItem` as given `ArmorMaterial`s.  
+  Returns a `List<ResourceLocation>` (`List<Identifier>` on Fabric) with all the `ResourceLocation`s of the successfully registered items.  
   The optional `boolean` parameter indicates whether the boots should be fire resistant (like netherite ones), defaults to `false`.
 
-* `registerLeatheredBoots(String, boolean, ArmorMaterial...)` / `registerLeatheredBoots(String, ArmorMaterial...)`  
+* `registerLeatheredBoots(boolean, ArmorMaterial...)` / `registerLeatheredBoots(ArmorMaterial...)`  
   Same as above, but takes `varargs` rather than a `List`.
   
 * `getLeatheredBoots()`  
   Returns all registered `LeatheredBootsItem`s.
 
-* `getLeatheredBoots(Identifier)` / `getLeatheredBoots(String, String)`  
-  Returns the `LeatheredBootsItem` registered with the given `ResourceLocation` (`Identifier` on Fabric) / mod id and item id, `null` if no `LeatheredBootsItem` could be found.
+* `getLeatheredBoots(Identifier)` / `getLeatheredBoots(String)`  
+  Returns the `LeatheredBootsItem` registered with the given `ResourceLocation` (`Identifier` on Fabric) / item id, `null` if no `LeatheredBootsItem` could be found.
 
 * `getLeatheredBoots(ArmorMaterial)`  
   Returns the registered `LeatheredBootsItem` made of the given `ArmorMaterial`, `null` if no `LeatheredBootsItem` could be found.
@@ -24,8 +24,8 @@
 * `getLeatheredBootsStack()`  
   Returns the default `ItemStack` instances of all registered `LeatheredBootsItem`s.
 
-* `getLeatheredBootsStack(Identifier)` / `getLeatheredBootsStack(String, String)`  
-  Returns the `LeatheredBootsItem` registered with the given `ResourceLocation` (`Identifier` on Fabric) / mod id and item id, `null` if no `LeatheredBootsItem` could be found.
+* `getLeatheredBootsStack(Identifier)` / `getLeatheredBootsStack(String)`  
+  Returns the `LeatheredBootsItem` registered with the given `ResourceLocation` (`Identifier` on Fabric) / item id, `null` if no `LeatheredBootsItem` could be found.
 
 * `getLeatheredBootsStack(ArmorMaterial)`  
   Returns the registered `LeatheredBootsItem` made of the given `ArmorMaterial`, `null` if no `LeatheredBootsItem` could be found.
