@@ -25,9 +25,9 @@ dependencies {
   // Leathered Boots dependency for different loaders, replace "xxxxxxx" with the file ID of the version you need.
   // Use this on Forge:
   implementation fg.deobf("curse.maven:leatheredboots-689785:xxxxxxx") 
-  // Use this on Fabric
+  // Use this on Fabric:
   modImplementation "curse.maven:leatheredboots-689785:xxxxxxx"
-  // Use this on NeoForge
+  // Use this on NeoForge:
   api "curse.maven:leatheredboots-689785:xxxxxxx"
 }
 ```
