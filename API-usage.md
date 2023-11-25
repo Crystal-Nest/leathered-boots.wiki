@@ -1,5 +1,5 @@
 ## Registering your leathered boots
-Supposing you already have your own ArmorMaterial(s) for your custom armor suit(s), and thus also for all your non-leathered boots, registering their leathered version is as easy as doing the following during your mod initialization:
+Supposing you already have your own `ArmorMaterial`(s) for your custom armor suit(s), and thus also for all your non-leathered boots, registering their leathered version is as easy as doing the following during your mod initialization:
 ```java
 // Register all boots made of materials that are not fire resistant.
 LeatheredBoots.registerLeatheredBoots(
