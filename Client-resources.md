@@ -6,7 +6,7 @@ Every time below you see the string `custom_armor_material`, it must be replaced
 Leathered Boots provides a dyeable texture overlay for items (boots in inventory), however it fits with Vanilla texture shape only.  
 If your custom boots have the same texture shape as Vanilla, you can freely use the provided overlay, otherwise everywhere below you see a reference to `leatheredboots:item/leathered_boots_overlay` you need to have your own dyeable overlay.
 
-Leathered Boots can't provide dyeable texture overlay for armors (boots being worn), however if your custom boots have a texture that fits the Vanilla shape of boots being worn, you can download and reuse the same overlay used by Leathered Boots.  
+Leathered Boots can't provide dyeable texture overlay for armors (equipped boots), however if your custom boots have a texture that fits the Vanilla shape of equipped boots, you can download and reuse the same overlay used by Leathered Boots.  
 More about this in the [Armor textures section](https://github.com/Nyphet/leathered-boots/wiki/Client-resources#armor-textures) below.
 
 ## Localization
@@ -34,7 +34,7 @@ For each of your leathered boots added via the API, add a file called `leathered
 This is very easy, as you can just duplicate your already existing custom boots texture and put it under `resources/assets/leatheredboots/textures/item/` as `leathered_custom_armor_material_boots.png`, one file for each of your leathered boots added via the API.
 
 ## Armor textures
-When an armor piece is being worn, its texture always comes from `resources/assets/minecraft/textures/models/armor/`, regardless whether it's modded or not.  
+When an armor piece is equipped, its texture always comes from `resources/assets/minecraft/textures/models/armor/`, regardless whether it's modded or not.  
 Of course you need to add such kind of texture for each of your leathered boots added via the API.  
 Since your added leathered boots will be a dyeable armor piece, they each need 2 textures:  
 * `leathered_custom_armor_material_layer_1_overlay.png`  
