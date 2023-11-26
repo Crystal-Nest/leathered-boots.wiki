@@ -40,9 +40,10 @@ Since your added leathered boots will be a dyeable armor piece, they each need 2
 * `leathered_custom_armor_material_layer_1_overlay.png`  
   This file will contain the texture for the base armor, the part that's not dyeable.  
   The format comes from Vanilla `layer_1` armor PNGs that usually contains the texture for boots, helmet, and chestplate, but here we need it for boots only. The file also needs the extra `_overlay` suffix because that's required for the undyeable part of dyeable armors.  
-  Since you already have your armor set up, you can copy your `layer_1` file and remove everything that is not related to boots (or also leave it as it is). Once copied, you need to rename it as stated above and place it under the specified folder.  
-  For example, Below a comparison of the `layer_1` texture of diamond armor and how it has been modified for diamond leathered boots:  
-  ![diamond_layer_1](https://github.com/Nyphet/leathered-boots/assets/65339023/97762d44-eaca-4277-811d-2d111f506f97)![Separator](https://raw.githubusercontent.com/Nyphet/mod-fancy-assets/main/separator.svg)⠀![leathered_diamond_layer_1_overlay](https://github.com/Nyphet/leathered-boots/assets/65339023/09048f33-488c-4472-b4b4-b728ac52a976)  
+  Since you already have your armor set up, you can copy your `layer_1` file and remove the square that is used for the bottom of the boots. Once copied, you need to rename it as stated above and place it under the specified folder.  
+  For example, below a comparison of the `layer_1` texture of diamond armor and how it would need to be modified for diamond leathered boots:  
+  ![diamond_layer_1](https://github.com/Nyphet/leathered-boots/assets/65339023/97762d44-eaca-4277-811d-2d111f506f97)![Separator](https://raw.githubusercontent.com/Nyphet/mod-fancy-assets/main/separator.svg)⠀
+![diamond_layer_1](https://github.com/Nyphet/leathered-boots/assets/65339023/1ae98c63-e0f8-43f5-ab93-8fd16eec5c55)  
   Note: you can right-click to download the PNGs files above and inspect them more closely.
 
 * `leathered_custom_armor_material_layer_1.png`  
