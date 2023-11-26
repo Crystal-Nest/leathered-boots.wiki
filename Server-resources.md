@@ -9,7 +9,7 @@ Every time below you see the string `custom_armor_material`, it must be replaced
 ## Recipes
 * **Crafting recipes**  
   Crafting recipes are the classic and basic way to obtain the leathered version of your custom boots.  
-  Under `resources/data/leatheredboots/recipes/crafting/` add a `leathered_custom_armor_material_boots.json` file with the following content:  
+  Under `resources/data/modid/recipes/crafting/` add a `leathered_custom_armor_material_boots.json` file with the following content:  
   ```jsonc
   {
     "type": "minecraft:crafting_shapeless",
@@ -30,7 +30,7 @@ Every time below you see the string `custom_armor_material`, it must be replaced
   ```
 * **Smithing recipes**  
   Smithing recipes are useful when adding your mod in an already existing world, as they allow a player to not lose the enchantments on their boots if they decide to upgrade them to their leathered version.  
-  Under `resources/data/leatheredboots/recipes/smithing/` add a `leathered_custom_armor_material_boots.json` file with the following content:  
+  Under `resources/data/modid/recipes/smithing/` add a `leathered_custom_armor_material_boots.json` file with the following content:  
   ```jsonc
   {
     "type": "minecraft:smithing",
