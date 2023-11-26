@@ -3,8 +3,8 @@ Since by registering new leathered boots you are creating new items in the game,
 
 Every time below you see the string `custom_armor_material`, it must be replaced with the value returned by your custom `ArmorMaterial` `ArmorMaterial#getName()` method.
 
-Leathered Boots provides a dyeable texture overlay for items (boots in inventory), however it fits with Vanilla texture shape only.  
-If your custom boots have the same texture shape as Vanilla, you can freely use the provided overlay, otherwise everywhere below you see a reference to `leatheredboots:item/leathered_boots_overlay` you need to have your own dyeable overlay.
+Leathered Boots provides a dyeable texture overlay for items (boots in inventory), however it fits with **Vanilla texture shape only**.  
+If your custom boots have the same texture shape as Vanilla, you can freely use the provided overlay, **otherwise** everywhere below you see a reference to `leatheredboots:item/leathered_boots_overlay` **you need to have your own dyeable overlay**.
 
 Leathered Boots can't provide dyeable texture overlay for armors (equipped boots), however if your custom boots have a texture that fits the Vanilla shape of equipped boots, you can download and reuse the same overlay used by Leathered Boots.  
 More about this in the [Armor textures section](https://github.com/Nyphet/leathered-boots/wiki/Client-resources#armor-textures) below.
@@ -31,7 +31,9 @@ For each of your leathered boots added via the API, add a file called `leathered
 ```
 
 ## Item textures
-This is very easy, as you can just duplicate your already existing custom boots texture and put it under `resources/assets/leatheredboots/textures/item/` as `leathered_custom_armor_material_boots.png`, one file for each of your leathered boots added via the API.
+This is very easy, as you can just duplicate your already existing custom boots texture and put it under `resources/assets/leatheredboots/textures/item/` as `leathered_custom_armor_material_boots.png`, one file for each of your leathered boots added via the API.  
+The only catch is that you need to modify that texture to avoid covering the dyeable part of the texture, e.g. the `leatheredboots:item/leathered_boots_overlay`. You can download the `leatheredboots:item/leathered_boots_overlay` file from [here](https://github.com/Nyphet/leathered-boots/blob/master/fabric/src/main/resources/assets/leatheredboots/textures/item/leathered_boots_overlay.png) and modify your texture accordingly.  
+If you are using your own custom dyeable part of the texture, you still need to change your base texture to not overlap with it.
 
 ## Armor textures
 When an armor piece is equipped, its texture always comes from `resources/assets/minecraft/textures/models/armor/`, regardless whether it's modded or not.  
