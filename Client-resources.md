@@ -19,6 +19,10 @@ Under `resources/assets/modid/lang/` add at least a `en_us.json` file with the f
 ```
 
 ## Item models
+### Since 1.20
+TODO
+
+### Before 1.20
 For each of your leathered boots added via the API, add a file called `leathered_custom_armor_material_boots.json` under `resources/assets/leatheredboots/models/item/` with the following content:
 ```jsonc
 {
