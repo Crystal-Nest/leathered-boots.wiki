@@ -59,4 +59,4 @@ Alternatively, if Leathered Boots should be an optional dependency, add:
 ## Other requirements
 Not much else is really needed, however, since leathered boots can only be made out of other existing armors, it only make sense that the following 2 points are already covered by you:
 * You have your own custom ArmorMaterial(s) for your own custom armor set.
-* You have the textures for your armor pieces, both item (in inventory) and armor (wearing on) versions.
+* You have the textures for your armor pieces, both item (in inventory) and armor (equipped) versions.
