@@ -7,6 +7,9 @@ Feel free to skip if you don't want classic crafting/smithing recipes for your l
 Every time below you see the string `custom_armor_material`, it must be replaced with the value returned by your custom `ArmorMaterial` `ArmorMaterial#getName()` method.
 
 ## Recipes
+### Since 1.20
+TODO
+### Before 1.20
 * **Crafting recipes**  
   Crafting recipes are the classic and basic way to obtain the leathered version of your custom boots.  
   Under `resources/data/modid/recipes/crafting/` add a `leathered_custom_armor_material_boots.json` file with the following content:  
@@ -51,6 +54,9 @@ Since Minecraft version 1.12, a recipe book has been added.
 This is usually not very used in modded environments, but if you want to keep Vanilla style too you can add recipe book advancement to unlock the previously created crafting recipes.  
 If you followed thoroughly the previous section for the creation of crafting recipes, you can simply copy-paste the following JSON snippet into a file named `leathered_custom_armor_material_boots.json` under `resources/data/modid/advancements/` and only replace the placeholder values.  
 If instead you tweaked the crafting recipes, you will have to tweak the content of this snippet too, although the name and location of the file should remain unchanged.  
+### Since 1.20
+TODO
+### Before 1.20
 ```jsonc
 {
   "parent": "minecraft:recipes/root",
