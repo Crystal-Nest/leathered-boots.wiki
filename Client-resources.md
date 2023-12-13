@@ -20,7 +20,95 @@ Under `resources/assets/modid/lang/` add at least a `en_us.json` file with the f
 
 ## Item models
 ### Since 1.20
-TODO
+For each of your leathered boots added via the API, you need to add several item models files under `resources/assets/leatheredboots/models/item/`.  
+There must be a file called `leathered_custom_armor_material_boots.json` with the following content:
+```jsonc
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "leatheredboots:item/leathered_boots_overlay",
+    "layer1": "leatheredboots:item/leathered_custom_armor_material_boots"
+  },
+  "overrides": [
+    {
+      "model": "leatheredboots:item/trim/quartz/leathered_custom_armor_material_boots_trim",
+      "predicate": {
+        "trim_type": 0.1
+      }
+    },
+    {
+      "model": "leatheredboots:item/trim/iron/leathered_custom_armor_material_boots_trim",
+      "predicate": {
+        "trim_type": 0.2
+      }
+    },
+    {
+      "model": "leatheredboots:item/trim/netherite/leathered_custom_armor_material_boots_trim",
+      "predicate": {
+        "trim_type": 0.3
+      }
+    },
+    {
+      "model": "leatheredboots:item/trim/redstone/leathered_custom_armor_material_boots_trim",
+      "predicate": {
+        "trim_type": 0.4
+      }
+    },
+    {
+      "model": "leatheredboots:item/trim/copper/leathered_custom_armor_material_boots_trim",
+      "predicate": {
+        "trim_type": 0.5
+      }
+    },
+    {
+      "model": "leatheredboots:item/trim/gold/leathered_custom_armor_material_boots_trim",
+      "predicate": {
+        "trim_type": 0.6
+      }
+    },
+    {
+      "model": "leatheredboots:item/trim/emerald/leathered_custom_armor_material_boots_trim",
+      "predicate": {
+        "trim_type": 0.7
+      }
+    },
+    {
+      "model": "leatheredboots:item/trim/diamond/leathered_custom_armor_material_boots_trim",
+      "predicate": {
+        "trim_type": 0.8
+      }
+    },
+    {
+      "model": "leatheredboots:item/trim/lapis/leathered_custom_armor_material_boots_trim",
+      "predicate": {
+        "trim_type": 0.9
+      }
+    },
+    {
+      "model": "leatheredboots:item/trim/amethyst/leathered_custom_armor_material_boots_trim",
+      "predicate": {
+        "trim_type": 1.0
+      }
+    }
+  ]
+}
+```
+As it might be obvious by now, the other needed files are the ones referenced in the JSON model above.  
+Those files are one for each trim material and should be placed in a subfolder called `trim/trim_material/` with the name of the trim material.  
+Each of those files should be called `leathered_custom_armor_material_boots_trim.json` and have the following content:
+```jsonc
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "leatheredboots:item/leathered_boots_overlay",
+    "layer1": "leatheredboots:item/leathered_custom_armor_material_boots",
+    // Es. "minecraft:trims/items/boots_trim_amethyst" if the file is under the subfolder "amethyst"
+    "layer2": "minecraft:trims/items/boots_trim_material" 
+  }
+}
+```
+All in all, the final item models structure should resemble the following:  
+![image](https://github.com/Nyphet/leathered-boots/assets/65339023/d7655609-945b-4df0-bfff-1dd6765a27ed)
 
 ### Before 1.20
 For each of your leathered boots added via the API, add a file called `leathered_custom_armor_material_boots.json` under `resources/assets/leatheredboots/models/item/` with the following content:
