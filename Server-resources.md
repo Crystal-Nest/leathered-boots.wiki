@@ -8,7 +8,25 @@ Every time below you see the string `custom_armor_material`, it must be replaced
 
 ## Recipes
 ### Since 1.20
-TODO
+From 1.20 onwards, leathered boots can be crafted only via smithing with the leather upgrade smithing template.  
+Under `resources/data/modid/recipes/smithing/` add a `leathered_custom_armor_material_boots.json` file with the following content:
+```jsonc
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "minecraft:leather"
+  },
+  "base": {
+    "item": "modid:custom_boots" // Identifier of your custom boots
+  },
+  "result": {
+    "item": "leatheredboots:leathered_custom_armor_material_boots"
+  },
+  "template": {
+    "item": "leatheredboots:leather_upgrade_smithing_template"
+  }
+}
+```
 ### Before 1.20
 * **Crafting recipes**  
   Crafting recipes are the classic and basic way to obtain the leathered version of your custom boots.  
@@ -52,10 +70,45 @@ TODO
 ## Recipe book
 Since Minecraft version 1.12, a recipe book has been added.  
 This is usually not very used in modded environments, but if you want to keep Vanilla style too you can add recipe book advancement to unlock the previously created crafting recipes.  
-If you followed thoroughly the previous section for the creation of crafting recipes, you can simply copy-paste the following JSON snippet into a file named `leathered_custom_armor_material_boots.json` under `resources/data/modid/advancements/` and only replace the placeholder values.  
+If you followed thoroughly the previous section for the creation of recipes, you can simply copy-paste the following JSON snippet into a file named `leathered_custom_armor_material_boots.json` under `resources/data/modid/advancements/recipes/` and only replace the placeholder values.  
 If instead you tweaked the crafting recipes, you will have to tweak the content of this snippet too, although the name and location of the file should remain unchanged.  
 ### Since 1.20
-TODO
+```jsonc
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_leather": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:leather"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "modid:smithing/leathered_custom_armor_material_boots"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_leather"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "modid:smithing/leathered_custom_armor_material_boots"
+    ]
+  }
+}
+```
 ### Before 1.20
 ```jsonc
 {
@@ -88,7 +141,8 @@ TODO
   ],
   "rewards": {
     "recipes": [
-      "modid:crafting/leathered_custom_armor_material_boots"
+      "modid:crafting/leathered_custom_armor_material_boots",
+      "modid:smithing/leathered_custom_armor_material_boots"
     ]
   }
 }
