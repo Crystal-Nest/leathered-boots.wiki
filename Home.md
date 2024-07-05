@@ -1,9 +1,11 @@
-Welcome to the _leathered-boots_ wiki!
+Welcome to ***Leathered Boots*** wiki!
 
-This wiki aims to provide full knowledge on how to use the provided API.  
-It refers to version **3.0.0.0**.  
-Differences for 1.20+ are explicitly stated throughout the wiki.
+**Leathered Boots** (**LB**) is a mod that adds a leathered version for each pair of Vanilla boots, which allow to walk on powder snow without compromising on the quality of your armor.  
+It offers a simple API that allows other modders to add their own leathered boots.  
+The mod itself uses its own API to create and register leathered boots for Vanilla boots.
 
-Knowledge of Java and the Minecraft modding environment of your choice (Fabric or Forge/NeoForge) is required.  
+This Wiki is current as of version **4.0.0**.  
+A working knowledge of Java and various mod loaders is **required**.  
+The API is thoroughly documented with extensive Javadoc throughout the code.
 
-Use the side navbar to navigate between topics and enjoy!
+If you have any questions, feel free to open an [issue](https://github.com/Crystal-Nest/cobweb/issues/new?assignees=Crystal-Spider&labels=question%2Cmedium+priority&projects=&template=information_request.yml) or join our [Discord](https://discord.gg/BP6EdBfAmt)!
