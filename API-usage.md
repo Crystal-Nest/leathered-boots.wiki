@@ -51,38 +51,21 @@ All leathered boots from all mods will be in the same tab of the creative menu.
 
 When registering one or more leathered boots, `registerBoots` will return a `Supplier<LeatheredBootsItem>` for each registered leathered boots.
 
-# WIP
-
 ## `LeatheredBootsManager`
 
-`LeatheredBootsManager` is 
+`LeatheredBootsManager` is the core class of LB API, providing methods to register leathered boots (as instructed above) and various utility functions detailed below:
 
-getBoots
-
-getBootsStack
-
-getKey
-
-getModIds
-
-## Fabric `DetailArmorBar` compatibility API
-
-Detail Armor Bar
-
-ArmorBarTexture wrapper
-
-Registering armor bar textures
-
-
-
-# Legacy
-
-## Accessing your leathered boots
-There are 2 ways to access your leathered boots:
-1. Save the returned `ResourceLocation`s (`Identifier`s on Fabric) of your registered leathered boots and then use them to retrieve the registered item by calling `LeatheredBoots.getLeatheredBoots(ResourceLocation)`. This will return the associated `LeatheredBootsItem`.  
-Alternatively, instead of a `ResourceLocation`, you can pass a pair of mod id and item id if, for some reason, that's more convenient for you.
-2. Since anyway you need to have your custom `ArmorMaterial`s saved somewhere, you can use them to retrieve the `LeatheredBootsItem` made from it: `getLeatheredBoots(ArmorMaterial)`
-
-It's also possible to get all registered leathered boots by calling `getLeatheredBoots()` without any parameter.
-
-If you need to get the `ItemStack` default instance of one or all registered leathered boots, you can do all of the above, but with methods called `getLeatheredBootsStack` instead.
+* `getBoots`:  
+  This method, along with its overloads, can be used to:  
+  - Retrieve the list of all registered leathered boots.
+  - Get the list of leathered boots registered by a specific mod.
+  - Obtain a specific pair of leathered boots.
+* `getBootsStack`:  
+  Similar to `getBoots`, this method and its overloads serve to:
+  - Retrieve the list of all registered leathered boots as `ItemStack`s.
+  - Get the list of leathered boots registered by a specific mod as `ItemStack`s.
+  - Obtain a specific pair of leathered boots as an `ItemStack`.
+* `getKey`:  
+  This method returns the `ResourceLocation` associated with a specific pair of leathered boots.
+* `getModIds`:  
+  This method returns the list of all mods that have registered at least one pair of leathered boots.
