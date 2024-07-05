@@ -6,7 +6,6 @@
 * [Leathered Boots](https://github.com/Crystal-Nest/leathered-boots/wiki/API-usage#leathered-boots)
 * [Registering](https://github.com/Crystal-Nest/leathered-boots/wiki/API-usage#registering)
 * [`LeatheredBootsManager`](https://github.com/Crystal-Nest/leathered-boots/wiki/API-usage#leatheredbootsmanager)
-* [DetailArmorBar compatibility](https://github.com/Crystal-Nest/leathered-boots/wiki/API-usage#fabric-detailarmorbar-compatibility-api)
 
 ## [Client resources](https://github.com/Nyphet/leathered-boots/wiki/Client-resources)
 * [General info](https://github.com/Nyphet/leathered-boots/wiki/Client-resources#general-info)
