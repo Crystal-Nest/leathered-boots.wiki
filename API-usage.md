@@ -1,12 +1,14 @@
-# WIP
-
 ## Leathered Boots
 
-What are they and relative implementation
+Leathered Boots are the same as their non-leathered counterparts, with the added benefits of enabling the wearer to walk on powder snow and preventing freezing. These boots are implemented by the `LeatheredBootsItem` class.  
+For Forge/NeoForge, there is a specialized subclass of `LeatheredBootsItem` that overrides a few interface methods.
 
-Forge/NeoForge additional subclasses
+`LeatheredBootsItem` is a subclass of `DyeableArmorItem`, but instead of using `ArmorMaterial`, it's based on `LeatheredArmorMaterial`.  
+You can retrieve the `LeatheredArmorMaterial` from a `LeatheredBootsItem` instance by calling the `getMaterial()` method.
 
-`LeatheredArmorMaterial`
+`LeatheredArmorMaterial` is a subclass of `ArmorMaterial` and is created by passing an existing `ArmorMaterial` to it. The only difference is that the `name` property of `LeatheredArmorMaterial` is modified to `"leathered_" + armorMaterial.getName()`, all other values are copied from the given armor material.
+
+When registering your leathered boots, you don't need to manually create `LeatheredArmorMaterial` instances; you can use your existing `ArmorMaterial`s. If you use an `ArmorMaterial`, the corresponding `LeatheredArmorMaterial` is automatically created and used. Therefore, `LeatheredArmorMaterial`s and `ArmorMaterial`s are interchangeable when registering leathered boots.
 
 ## Registering
 
@@ -49,6 +51,8 @@ All leathered boots from all mods will be in the same tab of the creative menu.
 
 When registering one or more leathered boots, `registerBoots` will return a `Supplier<LeatheredBootsItem>` for each registered leathered boots.
 
+# WIP
+
 ## `LeatheredBootsManager`
 
 `LeatheredBootsManager` is 
@@ -82,12 +86,3 @@ Alternatively, instead of a `ResourceLocation`, you can pass a pair of mod id an
 It's also possible to get all registered leathered boots by calling `getLeatheredBoots()` without any parameter.
 
 If you need to get the `ItemStack` default instance of one or all registered leathered boots, you can do all of the above, but with methods called `getLeatheredBootsStack` instead.
-
-## `LeatheredArmorMaterial`
-All `LeatheredBootsItem`s are actually made from a `LeatheredArmorMaterial` rather than a plain `ArmorMaterial`.  
-A `LeatheredArmorMaterial` is created simply by passing down another existing `ArmorMaterial` to copy its values.  
-When registering your leathered boots, you don't have to pass `LeatheredArmorMaterial`s, your already existing `ArmorMaterial`s will be just as good. Anyway, if you provide `ArmorMaterial`s, `LeatheredArmorMaterial`s are automatically created and used for the leathered boots.
-
-However, if you wish to save your custom `LeatheredArmorMaterial`s made from your custom `ArmorMaterial`s you can do so and use them when registering your leathered boots. `LeatheredArmorMaterial`s and `ArmorMaterial`s are interchangeable when registering leathered boots.
-
-Remember that you can always get back the `LeatheredArmorMaterial` from a `LeatheredBootsItem` by calling `getMaterial()`.
