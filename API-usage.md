@@ -1,22 +1,77 @@
-## Registering your leathered boots
-Supposing you already have your own `ArmorMaterial`(s) for your custom armor suit(s), and thus also for all your non-leathered boots, registering their leathered version is as easy as doing the following during your mod initialization:
+# WIP
+
+## Leathered Boots
+
+What are they and relative implementation
+
+Forge/NeoForge additional subclasses
+
+`LeatheredArmorMaterial`
+
+## Registering
+
+Assuming you already have your custom armor pieces, boots in particular, and thus the `ArmorMaterial` they are made of, registering leathered boots is as easy as calling `registerBoots` in the common module:
+
 ```java
-// Register all boots made of materials that are not fire resistant.
-LeatheredBoots.registerLeatheredBoots(
-  YOUR_CUSTOM_ARMOR_MATERIAL
-  // Other custom materials...
-);
-// Register all boots made of materials that are fire resistant.
-LeatheredBoots.registerLeatheredBoots(
-  true,
-  YOUR_CUSTOM_ARMOR_MATERIAL
-  // Other custom fire resistant materials...
-);
+// Your class to register your mod items
+public final class ItemRegistry {
+  public static void register() {
+    // Register all boots made of materials that are **not** fire resistant.
+    LeatheredBootsManager.registerBoots(
+      Constants.MOD_ID, // Use your mod ID here.
+      CustomArmorMaterials.MY_ARMOR_MATERIAL
+      // Optionally other of your armor materials for other pair of boots
+    );
+
+    // Register all boots made of materials that are fire resistant.
+    LeatheredBootsManager.registerBoots(
+      Constants.MOD_ID, // Use your mod ID here.
+      true,
+      CustomArmorMaterials.MY_FIRE_RESISTANT_ARMOR_MATERIAL
+      // Optionally other of your armor materials for other pair of boots
+    );
+  }
+}
 ```
-That's it! Now your own leathered boots will be available in game, and when an entity wears them, it will be able to walk on powdered snow and won't take freezing damage!  
+```java
+public final class CommonModLoader {
+  /**
+   * Initialize common operations across loaders.
+   */
+  public static void init() {
+    ItemRegistry.register();
+  }
+}
+```
+
+That's it! Now your own leathered boots will be available in game, and when an entity wears them, it will be able to walk on powder snow and won't take freezing damage!
 All leathered boots from all mods will be in the same tab of the creative menu.
 
-When registering one or more leathered boots, the registering method will return all `ResourceLocation`s (`Identifier`s on Fabric) of successfully registered leathered boots.
+When registering one or more leathered boots, `registerBoots` will return a `Supplier<LeatheredBootsItem>` for each registered leathered boots.
+
+## `LeatheredBootsManager`
+
+`LeatheredBootsManager` is 
+
+getBoots
+
+getBootsStack
+
+getKey
+
+getModIds
+
+## Fabric `DetailArmorBar` compatibility API
+
+Detail Armor Bar
+
+ArmorBarTexture wrapper
+
+Registering armor bar textures
+
+
+
+# Legacy
 
 ## Accessing your leathered boots
 There are 2 ways to access your leathered boots:
