@@ -1,5 +1,6 @@
 ## General info
-It goes without saying that a player should be able to obtain your added leathered boots in someway.  
+
+It goes without saying that a player should be able to obtain your added leathered boots somehow.  
 That's where crafting recipes come into play!  
 In this page you will find anything you need to know to add leathered boots crafting/smithing recipes.  
 Feel free to skip if you don't want classic crafting/smithing recipes for your leathered boots.
@@ -7,9 +8,11 @@ Feel free to skip if you don't want classic crafting/smithing recipes for your l
 Every time below you see the string `custom_armor_material`, it must be replaced with the value returned by your custom `ArmorMaterial` `ArmorMaterial#getName()` method.
 
 ## Recipes
+
 ### Since 1.20
+
 From 1.20 onwards, leathered boots can be crafted only via smithing with the leather upgrade smithing template.  
-Under `resources/data/modid/recipes/smithing/` add a `leathered_custom_armor_material_boots.json` file with the following content:
+Under `resources/data/mod_id/recipes/smithing/` add a `leathered_custom_armor_material_boots.json` file with the following content:
 ```jsonc
 {
   "type": "minecraft:smithing_transform",
@@ -17,41 +20,43 @@ Under `resources/data/modid/recipes/smithing/` add a `leathered_custom_armor_mat
     "item": "minecraft:leather"
   },
   "base": {
-    "item": "modid:custom_boots" // Identifier of your custom boots
+    "item": "mod_id:custom_boots"
   },
   "result": {
-    "item": "leatheredboots:leathered_custom_armor_material_boots"
+    "item": "mod_id:leathered_custom_armor_material_boots"
   },
   "template": {
-    "item": "leatheredboots:leather_upgrade_smithing_template"
+    "item": "leathered_boots:leather_upgrade_smithing_template"
   }
 }
 ```
+
 ### Before 1.20
+
 * **Crafting recipes**  
   Crafting recipes are the classic and basic way to obtain the leathered version of your custom boots.  
-  Under `resources/data/modid/recipes/crafting/` add a `leathered_custom_armor_material_boots.json` file with the following content:  
+  Under `resources/data/mod_id/recipes/crafting/` add a `leathered_custom_armor_material_boots.json` file with the following content:  
   ```jsonc
   {
     "type": "minecraft:crafting_shapeless",
     "category": "equipment",
-    "group": "leathered_boots", // Add this only if you plan on not changing the ingredients below
+    "group": "leathered_boots", // Add this only if you do not plan on changing the ingredients below
     "ingredients": [
       {
-        "item": "modid:custom_boots" // Identifier of your custom boots
+        "item": "mod_id:custom_boots"
       },
       {
         "item": "minecraft:leather_boots"
       }
     ],
     "result": {
-      "item": "leatheredboots:leathered_custom_armor_material_boots"
+      "item": "mod_id:leathered_custom_armor_material_boots"
     }
   }
   ```
 * **Smithing recipes**  
   Smithing recipes are useful when adding your mod in an already existing world, as they allow a player to not lose the enchantments on their boots if they decide to upgrade them to their leathered version.  
-  Under `resources/data/modid/recipes/smithing/` add a `leathered_custom_armor_material_boots.json` file with the following content:  
+  Under `resources/data/mod_id/recipes/smithing/` add a `leathered_custom_armor_material_boots.json` file with the following content:  
   ```jsonc
   {
     "type": "minecraft:smithing",
@@ -59,20 +64,23 @@ Under `resources/data/modid/recipes/smithing/` add a `leathered_custom_armor_mat
       "item": "minecraft:leather_boots"
     },
     "base": {
-      "item": "modid:custom_boots" // Identifier of your custom boots
+      "item": "mod_id:custom_boots"
     },
     "result": {
-      "item": "leatheredboots:leathered_custom_armor_material_boots"
+      "item": "mod_id:leathered_custom_armor_material_boots"
     }
   }
   ```
 
 ## Recipe book
-Since Minecraft version 1.12, a recipe book has been added.  
+
+Since Minecraft 1.12, a recipe book has been added.  
 This is usually not very used in modded environments, but if you want to keep Vanilla style too you can add recipe book advancement to unlock the previously created crafting recipes.  
-If you followed thoroughly the previous section for the creation of recipes, you can simply copy-paste the following JSON snippet into a file named `leathered_custom_armor_material_boots.json` under `resources/data/modid/advancements/recipes/` and only replace the placeholder values.  
+If you followed thoroughly the previous section for the creation of recipes, you can simply copy-paste the following JSON snippet into a file named `leathered_custom_armor_material_boots.json` under `resources/data/mod_id/advancements/recipes/` and only replace the placeholder values.  
 If instead you tweaked the crafting recipes, you will have to tweak the content of this snippet too, although the name and location of the file should remain unchanged.  
+
 ### Since 1.20
+
 ```jsonc
 {
   "parent": "minecraft:recipes/root",
@@ -91,7 +99,7 @@ If instead you tweaked the crafting recipes, you will have to tweak the content 
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "modid:smithing/leathered_custom_armor_material_boots"
+        "recipe": "mod_id:smithing/leathered_custom_armor_material_boots"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -104,12 +112,14 @@ If instead you tweaked the crafting recipes, you will have to tweak the content 
   ],
   "rewards": {
     "recipes": [
-      "modid:smithing/leathered_custom_armor_material_boots"
+      "mod_id:smithing/leathered_custom_armor_material_boots"
     ]
   }
 }
 ```
+
 ### Before 1.20
+
 ```jsonc
 {
   "parent": "minecraft:recipes/root",
@@ -128,7 +138,7 @@ If instead you tweaked the crafting recipes, you will have to tweak the content 
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "modid:leathered_custom_armor_material_boots"
+        "recipe": "mod_id:leathered_custom_armor_material_boots"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -141,8 +151,8 @@ If instead you tweaked the crafting recipes, you will have to tweak the content 
   ],
   "rewards": {
     "recipes": [
-      "modid:crafting/leathered_custom_armor_material_boots",
-      "modid:smithing/leathered_custom_armor_material_boots"
+      "mod_id:crafting/leathered_custom_armor_material_boots",
+      "mod_id:smithing/leathered_custom_armor_material_boots"
     ]
   }
 }
