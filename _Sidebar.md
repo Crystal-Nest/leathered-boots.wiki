@@ -6,7 +6,6 @@
 * [Leathered Boots](https://github.com/Crystal-Nest/leathered-boots/wiki/API-usage#leathered-boots)
 * [Registering](https://github.com/Crystal-Nest/leathered-boots/wiki/API-usage#registering)
 * [`LeatheredBootsManager`](https://github.com/Crystal-Nest/leathered-boots/wiki/API-usage#leatheredbootsmanager)
-
 ## [Client resources](https://github.com/Crystal-Nest/leathered-boots/wiki/Client-resources)
 * [General info](https://github.com/Crystal-Nest/leathered-boots/wiki/Client-resources#general-info)
 * [Localization](https://github.com/Crystal-Nest/leathered-boots/wiki/Client-resources#localization)
@@ -23,6 +22,3 @@
 * [Recipe book](https://github.com/Crystal-Nest/leathered-boots/wiki/Server-resources#recipe-book)
   - [Since 1.20](https://github.com/Crystal-Nest/leathered-boots/wiki/Server-resources#since-120-1)
   - [Before 1.20](https://github.com/Crystal-Nest/leathered-boots/wiki/Server-resources#before-120-1)
-## [LeatheredBoots API](https://github.com/Crystal-Nest/leathered-boots/wiki/LeatheredBoots-API)
-* [`LeatheredBoots` class](https://github.com/Crystal-Nest/leathered-boots/wiki/LeatheredBoots-API#leatheredboots-class)
-* [`LeatheredArmorMaterial` class](https://github.com/Crystal-Nest/leathered-boots/wiki/LeatheredBoots-API#leatheredarmormaterial-class)
