@@ -32,7 +32,7 @@ Make sure to point to the latest version.
 In your common `build.gradle` add the following dependency:
 ```groovy
 dependencies {
-  implementation "it.crystalnest:leathered-boots-common:${minecraft_version}-${leathered_boots_version}"
+  implementation "it.crystalnest:leathered-boots-common:$minecraft_version-$leathered_boots_version"
 }
 ```
 
@@ -44,7 +44,7 @@ dependencies {
   In your fabric `build.gradle` add the following dependency:
   ```groovy
   dependencies {
-    modImplementation "it.crystalnest:leathered-boots-fabric:${minecraft_version}-${leathered_boots_version}"
+    modImplementation "it.crystalnest:leathered-boots-fabric:$minecraft_version-$leathered_boots_version"
   }
   ```
 </details>
@@ -55,7 +55,7 @@ dependencies {
   In your neoforge `build.gradle` add the following dependency:
   ```groovy
   dependencies {
-    implementation "it.crystalnest:leathered-boots-neoforge:${minecraft_version}-${leathered_boots_version}"
+    implementation "it.crystalnest:leathered-boots-neoforge:$minecraft_version-$leathered_boots_version"
   }
   ```
 
@@ -69,8 +69,8 @@ dependencies {
   ```groovy
   dependencies {
     // Forge deobfuscation strips dependencies, so you need to import Cobweb too. If missing, add the version property and set it to 1.0.0
-    implementation fg.deobf("it.crystalnest:cobweb-forge:${minecraft_version}-${cobweb_version}")
-    implementation fg.deobf("it.crystalnest:leathered-boots-forge:${minecraft_version}-${leathered_boots_version}")
+    implementation fg.deobf("it.crystalnest:cobweb-forge:$minecraft_version-$cobweb_version")
+    implementation fg.deobf("it.crystalnest:leathered-boots-forge:$minecraft_version-$leathered_boots_version")
   }
   ```
 
