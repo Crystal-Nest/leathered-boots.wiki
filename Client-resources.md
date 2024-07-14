@@ -1,4 +1,5 @@
 ## General info
+
 Since by registering new leathered boots you are creating new items in the game, you need to create localization and texture related files for them.
 
 Every time below you see the string `custom_armor_material`, it must be replaced with the value returned by your custom `ArmorMaterial` `ArmorMaterial#getName()` method.
@@ -10,6 +11,7 @@ Leathered Boots can't provide dyeable texture overlay for armors (equipped boots
 More about this in the [Armor textures section](https://github.com/Crystal-Nest/leathered-boots/wiki/Client-resources#armor-textures) below.
 
 ## Localization
+
 Under `resources/assets/mod_id/lang/` add at least a `en_us.json` file with the following content:
 ```jsonc
 {
@@ -19,7 +21,9 @@ Under `resources/assets/mod_id/lang/` add at least a `en_us.json` file with the 
 ```
 
 ## Item models
+
 ### Since 1.20
+
 For each of your leathered boots added via the API, you need to add several item models files under `resources/assets/mod_id/models/item/`.  
 There must be a file called `leathered_custom_armor_material_boots.json` with the following content:
 ```jsonc
@@ -111,6 +115,7 @@ All in all, the final item models structure should resemble the following:
 ![image](https://github.com/Crystal-Nest/leathered-boots/assets/65339023/d7655609-945b-4df0-bfff-1dd6765a27ed)
 
 ### Before 1.20
+
 For each of your leathered boots added via the API, add a file called `leathered_custom_armor_material_boots.json` under `resources/assets/mod_id/models/item/` with the following content:
 ```jsonc
 {
@@ -123,11 +128,19 @@ For each of your leathered boots added via the API, add a file called `leathered
 ```
 
 ## Item textures
+
 This is very easy, as you can just duplicate your already existing custom boots texture and put it under `resources/assets/mod_id/textures/item/` as `leathered_custom_armor_material_boots.png`, one file for each of your leathered boots added via the API.  
 The only catch is that you need to modify that texture to avoid covering the dyeable part of the texture, e.g. the `leathered_boots:item/leathered_boots_overlay`. You can download the `leathered_boots:item/leathered_boots_overlay` file from [here](https://raw.githubusercontent.com/Crystal-Nest/leathered-boots/master/common/src/main/resources/assets/leathered_boots/textures/item/leathered_boots_overlay.png) and modify your texture accordingly.  
 If you are using your own custom dyeable part of the texture, you still need to change your base texture to not overlap with it.
 
 ## Armor textures
+
+### Since 1.21
+
+Everything below is still valid, however instead of placing your textures under `resources/assets/minecraft/textures/models/armor/`, you need to place them under `resources/assets/mod_id/textures/models/armor/`.
+
+### Before 1.21
+
 When an armor piece is equipped, its texture always comes from `resources/assets/minecraft/textures/models/armor/`, regardless whether it's modded or not.  
 Of course, you need to add such kind of texture for each of your leathered boots added via the API.  
 Since your added leathered boots will be a dyeable armor piece, they each need 2 textures:  
