@@ -9,6 +9,30 @@ Every time below you see the string `custom_armor_material`, it must be replaced
 
 ## Recipes
 
+### Since 1.21
+
+Same as for 1.20, but the JSON structure changes a bit:
+```jsonc
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "minecraft:leather"
+  },
+  "base": {
+    "item": "mod_id:custom_boots"
+  },
+  "result": {
+    // The two lines below are changed since 1.21
+    "count": 1,
+    "id": "mod_id:leathered_custom_armor_material_boots"
+  },
+  "template": {
+    "item": "leathered_boots:leather_upgrade_smithing_template"
+  }
+}
+```
+And the files must go under Under `resources/data/mod_id/recipe/smithing/`.
+
 ### Since 1.20
 
 From 1.20 onwards, leathered boots can be crafted only via smithing with the leather upgrade smithing template.  
@@ -78,6 +102,10 @@ Since Minecraft 1.12, a recipe book has been added.
 This is usually not very used in modded environments, but if you want to keep Vanilla style too you can add recipe book advancement to unlock the previously created crafting recipes.  
 If you followed thoroughly the previous section for the creation of recipes, you can simply copy-paste the following JSON snippet into a file named `leathered_custom_armor_material_boots.json` under `resources/data/mod_id/advancements/recipes/` and only replace the placeholder values.  
 If instead you tweaked the crafting recipes, you will have to tweak the content of this snippet too, although the name and location of the file should remain unchanged.  
+
+### Since 1.21
+
+The file location is now under `resources/data/mod_id/advancement/recipes/`, but everything else is the same as for 1.20.
 
 ### Since 1.20
 
