@@ -1,5 +1,7 @@
 ## Leathered Boots
 
+### Before 1.21
+
 Leathered Boots are the same as their non-leathered counterparts, with the added benefits of enabling the wearer to walk on powder snow and preventing freezing. These boots are implemented by the `LeatheredBootsItem` class.  
 For Forge/NeoForge, there is a specialized subclass of `LeatheredBootsItem` that overrides a few interface methods.
 
@@ -10,15 +12,30 @@ You can retrieve the `LeatheredArmorMaterial` from a `LeatheredBootsItem` instan
 
 When registering your leathered boots, you don't need to manually create `LeatheredArmorMaterial` instances; you can use your existing `ArmorMaterial`s. If you use an `ArmorMaterial`, the corresponding `LeatheredArmorMaterial` is automatically created and used. Therefore, `LeatheredArmorMaterial`s and `ArmorMaterial`s are interchangeable when registering leathered boots.
 
+### Since 1.21
+
+Leathered Boots are the same as their non-leathered counterparts, with the added benefits of enabling the wearer to walk on powder snow and preventing freezing. These boots are implemented by the `LeatheredBootsItem` class.  
+For Forge/NeoForge, there is a specialized subclass of `LeatheredBootsItem` that overrides a few interface methods.
+
+`LeatheredBootsItem` is now a subclass of `ArmorItem` and uses an `ArmorMaterial`.  
+`LeatheredArmorMaterial` has been removed, however a new instance of `ArmorMaterial` is registered internally along with each `LeatheredBootsItem`, copying all the properties of the `ArmorMaterial` used by their non-leathered counterparts.
+
+Make sure you **do not** create a custom leathered `ArmorMaterial`, but use the original `ArmorMaterial` when registering your `LeatheredBootsItem`s.
+
 ## Registering
 
+### Before 1.21
+
 Assuming you already have your custom armor pieces, boots in particular, and thus the `ArmorMaterial` they are made of, registering leathered boots is as easy as calling `registerBoots` in the common module:
+
+<details>
+  <summary>Show code</summary>
 
 ```java
 // Your class to register your mod items
 public final class ItemRegistry {
   public static void register() {
-    // Register all boots made of materials that are **not** fire resistant.
+    // Register all boots made of materials that are **not** fire-resistant.
     LeatheredBootsManager.registerBoots(
       Constants.MOD_ID, // Use your mod ID here.
       CustomArmorMaterials.MY_ARMOR_MATERIAL
@@ -29,7 +46,7 @@ public final class ItemRegistry {
     LeatheredBootsManager.registerBoots(
       Constants.MOD_ID, // Use your mod ID here.
       true,
-      CustomArmorMaterials.MY_FIRE_RESISTANT_ARMOR_MATERIAL
+      CustomArmorMaterials.MY_FIREPROOF_ARMOR_MATERIAL
       // Optionally other of your armor materials for other pair of boots
     );
   }
@@ -45,11 +62,60 @@ public final class CommonModLoader {
   }
 }
 ```
+</details>
 
 That's it! Now your own leathered boots will be available in game, and when an entity wears them, it will be able to walk on powder snow and won't take freezing damage!
 All leathered boots from all mods will be in the same tab of the creative menu.
 
 When registering one or more leathered boots, `registerBoots` will return a `Supplier<LeatheredBootsItem>` for each registered leathered boots.
+
+### Since 1.21
+
+Registering leathered boots for 1.21 is a bit different:  
+
+* Leathered boots must be registered one at a time.
+* When you register one, make sure the name you pass is the same used for your armor material, and that the durability factor is the same as your armor set boots.
+
+<details>
+  <summary>Show code</summary>
+
+```java
+// Your class to register your mod items
+public final class ItemRegistry {
+  /**
+   * {@link LeatheredBootsManager.BootsRegister} for leathered boots.
+   */
+  private static final LeatheredBootsManager.BootsRegister LEATHERED_BOOTS = LeatheredBootsManager.register(Constants.MOD_ID);
+
+  /**
+   * {@link LeatheredBootsItem} for your custom boots.
+   * Instead of saving it as a CobwebEntry, you can use a Supplier or a Holder.
+   */
+  public static final CobwebEntry<LeatheredBootsItem> LEATHERED_CUSTOM_BOOTS = LEATHERED_BOOTS.register("custom", 30, CustomArmorMaterials.MY_ARMOR_MATERIAL);
+
+  /**
+   * {@link LeatheredBootsItem} for your custom, fire-resistant boots.
+   * Instead of saving it as a CobwebEntry, you can use a Supplier or a Holder.
+   */
+  public static final CobwebEntry<LeatheredBootsItem> LEATHERED_CUSTOM_FIREPROOF_BOOTS = LEATHERED_BOOTS.register("custom_fireproof", 30, true, CustomArmorMaterials.MY_FIREPROOF_ARMOR_MATERIAL);
+
+  /**
+   * Needs to be called to load the class and register.
+   */
+  public static void register() {}
+}
+```
+```java
+public final class CommonModLoader {
+  /**
+   * Initialize common operations across loaders.
+   */
+  public static void init() {
+    ItemRegistry.register();
+  }
+}
+```
+</details>
 
 ## `LeatheredBootsManager`
 
@@ -66,6 +132,7 @@ When registering one or more leathered boots, `registerBoots` will return a `Sup
   - Get the list of leathered boots registered by a specific mod as `ItemStack`s.
   - Obtain a specific pair of leathered boots as an `ItemStack`.
 * `getKey`:  
-  This method returns the `ResourceLocation` associated with a specific pair of leathered boots.
+  This method returns the `ResourceLocation` associated with a specific pair of leathered boots.  
+  Removed since `1.21`.
 * `getModIds`:  
   This method returns the list of all mods that have registered at least one pair of leathered boots.
