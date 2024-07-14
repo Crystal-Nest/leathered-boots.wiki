@@ -23,9 +23,9 @@ repositories {
 
 In your `gradle.properties` add this line:
 ```groovy
-leathered_boots_version = 4.0.0
+leathered_boots_version = 5.0.0
 ```
-Make sure to point to the latest version.
+Make sure to point to the latest version for the specific Minecraft version.
 
 ### Import Leathered Boots common module
 
