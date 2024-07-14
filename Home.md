@@ -4,7 +4,7 @@ Welcome to ***Leathered Boots*** wiki!
 It offers a simple API that allows other modders to add their own leathered boots.  
 The mod itself uses its own API to create and register leathered boots for Vanilla boots.
 
-This Wiki is current as of version **4.0.0**.  
+This Wiki is current as of version **5.0.0**.  
 A working knowledge of Java and various mod loaders is **required**.  
 The API is thoroughly documented with extensive Javadoc throughout the code.
 
