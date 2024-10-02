@@ -109,7 +109,7 @@ Depending on the mod loader, you need to declare Leathered Boots dependency in d
     # Change this field to use Forge syntax if on 1.20.2
     type = "required"
     versionRange = "[${leathered_boots_version},)"
-    ordering = "NONE"
+    ordering = "AFTER"
     side = "BOTH"
   ```
 </details>
@@ -123,7 +123,7 @@ Depending on the mod loader, you need to declare Leathered Boots dependency in d
     modId = "leathered_boots"
     mandatory = true # Change this to false if Leathered Boots is not required.
     versionRange = "[${leathered_boots_version},)"
-    ordering = "NONE"
+    ordering = "AFTER"
     side = "BOTH"
   ```
 </details>
