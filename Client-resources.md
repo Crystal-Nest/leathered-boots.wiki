@@ -29,8 +29,10 @@ Under `resources/assets/mod_id/lang/` add at least a `en_us.json` file with the 
 <details>
   <summary><b>Since 1.21.4</b></summary>
 
-TODO
+For each of your leathered boots added via the API, you need to add several item models.  
+WIP
 </details>
+
 <details>
   <summary><b>Since 1.20</b></summary>
 
@@ -124,6 +126,7 @@ Each of those files should be called `leathered_custom_armor_material_boots_trim
 All in all, the final item models structure should resemble the following:  
 ![image](https://github.com/Crystal-Nest/leathered-boots/assets/65339023/d7655609-945b-4df0-bfff-1dd6765a27ed)
 </details>
+
 <details>
   <summary><b>Before 1.20</b></summary>
 
@@ -146,6 +149,12 @@ The only catch is that you need to modify that texture to avoid covering the dye
 If you are using your own custom dyeable part of the texture, you still need to change your base texture to not overlap with it.
 
 ## Armor textures and models
+
+<details>
+  <summary><b>Since 1.21.4</b></summary>
+
+Same as for 1.21.3, but the equipment models must be located under `resources/assets/mod_id/equipment/`.
+</details>
 
 <details>
   <summary><b>Since 1.21.3</b></summary>
