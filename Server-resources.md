@@ -9,6 +9,23 @@ Every time below you see the string `custom_armor_material`, it must be replaced
 
 ## Recipes
 
+### Since 1.21.3
+
+Same as for 1.21, but the JSON structure has to change:
+```jsonc
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "minecraft:leather",
+  "base": "mod_id:custom_boots",
+  "result": {
+    "count": 1,
+    "id": "mod_id:leathered_custom_armor_material_boots"
+  },
+  "template": "leathered_boots:leather_upgrade_smithing_template"
+}
+```
+As before, the files must go under `resources/data/mod_id/recipe/smithing/`.
+
 ### Since 1.21
 
 Same as for 1.20, but the JSON structure changes a bit:
@@ -31,7 +48,7 @@ Same as for 1.20, but the JSON structure changes a bit:
   }
 }
 ```
-And the files must go under Under `resources/data/mod_id/recipe/smithing/`.
+And the files must go under `resources/data/mod_id/recipe/smithing/`.
 
 ### Since 1.20
 
