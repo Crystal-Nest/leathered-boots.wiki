@@ -145,7 +145,7 @@ This is very easy, as you can just duplicate your already existing custom boots 
 The only catch is that you need to modify that texture to avoid covering the dyeable part of the texture, e.g. the `leathered_boots:item/leathered_boots_overlay`. You can download the `leathered_boots:item/leathered_boots_overlay` file from [here](https://raw.githubusercontent.com/Crystal-Nest/leathered-boots/master/common/src/main/resources/assets/leathered_boots/textures/item/leathered_boots_overlay.png) and modify your texture accordingly.  
 If you are using your own custom dyeable part of the texture, you still need to change your base texture to not overlap with it.
 
-## Armor textures
+## Armor textures and models
 
 <details>
   <summary><b>Since 1.21.3</b></summary>
