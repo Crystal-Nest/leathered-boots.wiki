@@ -2,7 +2,11 @@
 
 Since by registering new leathered boots you are creating new items in the game, you need to create localization and texture related files for them.
 
-Every time below you see the string `custom_armor_material`, it must be replaced with the value returned by your custom `ArmorMaterial` `ArmorMaterial#getName()` method.
+Every time below you see the string `custom_armor_material`, it must be replaced with the value returned by your custom `ArmorMaterial` when calling:
+
+* `ArmorMaterial.getName()` in 1.21.1 and below.
+* `ArmorMaterial.modelId().getPath()` in 1.21.3. 
+* `ArmorMaterial.assetId().location().getPath()` in 1.21.4 and above.
 
 Leathered Boots provides a dyeable texture overlay for items (boots in inventory), however it fits with **Vanilla texture shape only**.  
 If your custom boots have the same texture shape as Vanilla, you can freely use the provided overlay, **otherwise** everywhere below you see a reference to `leathered_boots:item/leathered_boots_overlay` **you need to have your own dyeable overlay**.
@@ -22,7 +26,13 @@ Under `resources/assets/mod_id/lang/` add at least a `en_us.json` file with the 
 
 ## Item models
 
-### Since 1.20
+<details>
+  <summary><b>Since 1.21.4</b></summary>
+
+TODO
+</details>
+<details>
+  <summary><b>Since 1.20</b></summary>
 
 For each of your leathered boots added via the API, you need to add several item models files under `resources/assets/mod_id/models/item/`.  
 There must be a file called `leathered_custom_armor_material_boots.json` with the following content:
@@ -113,8 +123,9 @@ Each of those files should be called `leathered_custom_armor_material_boots_trim
 ```
 All in all, the final item models structure should resemble the following:  
 ![image](https://github.com/Crystal-Nest/leathered-boots/assets/65339023/d7655609-945b-4df0-bfff-1dd6765a27ed)
-
-### Before 1.20
+</details>
+<details>
+  <summary><b>Before 1.20</b></summary>
 
 For each of your leathered boots added via the API, add a file called `leathered_custom_armor_material_boots.json` under `resources/assets/mod_id/models/item/` with the following content:
 ```jsonc
@@ -126,6 +137,7 @@ For each of your leathered boots added via the API, add a file called `leathered
   }
 }
 ```
+</details>
 
 ## Item textures
 
@@ -135,11 +147,49 @@ If you are using your own custom dyeable part of the texture, you still need to 
 
 ## Armor textures
 
-### Since 1.21
+<details>
+  <summary><b>Since 1.21.3</b></summary>
 
-Everything below is still valid, however instead of placing your textures under `resources/assets/minecraft/textures/models/armor/`, you need to place them under `resources/assets/mod_id/textures/models/armor/`.
+For each of your added leathered boots you need the equipment model and texture.
 
-### Before 1.21
+Equipment models must be located under `resources/assets/mod_id/models/equipment/`.  
+The file must be called `leathered_custom_armor_material.json` and should look like this:
+```jsonc
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "mod_id:leathered_custom_armor_material"
+      },
+      {
+        "texture": "leathered_boots:leathered_boots_overlay",
+        "dyeable": {
+          "color_when_undyed": -6265536
+        }
+      }
+    ]
+  }
+}
+```
+
+Equipment textures must be located under `resources/assets/mod_id/textures/entity/equipment/humanoid/`.  
+You need at least the texture for your equipped boots, and optionally the texture for your custom dyeable overlay if the provided one does not fit your texture.  
+The required texture needs to be named `leathered_custom_armor_material.png` and must contain the texture for the base armor, the part that's not dyeable.  
+Since you already have your armor set up, you can copy your `humanoid` file and remove the square that is used for the bottom of the boots. Once copied, you need to rename it as stated above and place it under the specified folder.  
+  For example, below a comparison of the `humanoid` texture of diamond armor and how it would need to be modified for diamond leathered boots:
+
+  ![humanoid_diamond](https://github.com/Crystal-Nest/leathered-boots/assets/65339023/97762d44-eaca-4277-811d-2d111f506f97)![Separator](https://raw.githubusercontent.com/Crystal-Nest/mod-fancy-assets/main/separator.svg)⠀![humanoid_leathered_diamond](https://github.com/Crystal-Nest/leathered-boots/assets/65339023/1ae98c63-e0f8-43f5-ab93-8fd16eec5c55)
+  ###### Note: you can right-click to download the PNGs files above and inspect them more closely.
+</details>
+
+<details>
+  <summary><b>Since 1.21</b></summary>
+
+Everything for 1.21 and below is still valid, however instead of placing your textures under `resources/assets/minecraft/textures/models/armor/`, you need to place them under `resources/assets/mod_id/textures/models/armor/`.
+</details>
+
+<details>
+  <summary><b>Before 1.21</b></summary>
 
 When an armor piece is equipped, its texture always comes from `resources/assets/minecraft/textures/models/armor/`, regardless whether it's modded or not.  
 Of course, you need to add such kind of texture for each of your leathered boots added via the API.  
@@ -157,5 +207,6 @@ Since your added leathered boots will be a dyeable armor piece, they each need 2
   This is the actual dyeable layer, for this reason it must be in gray scale.  
   The format comes from Vanilla `layer_1_overlay` armor PNGs that usually contains the texture for boots, helmet, and chestplate, but here we need it for boots only. The file also needs the extra `_overlay` suffix removed because that's required for the dyeable part of dyeable armors.  
   As for the other layer, the one used by Leathered Boots is nothing more than a modified version of the Vanilla one.  
-  If your custom armor boots texture, explained in the point before, has the same shape as the Vanilla one, then you can use one of the same file used by Leathered Boots. For example, you can download the [leathered_diamond_layer_1.png](https://raw.githubusercontent.com/Crystal-Nest/leathered-boots/master/common/src/main/resources/assets/minecraft/textures/models/armor/leathered_diamond_layer_1.png) and rename it as stated above and place it under the specified folder.  
+  If your custom armor boots texture, explained in the point before, has the same shape as the Vanilla one, then you can use one of the same file used by Leathered Boots. For example, you can download the [leathered_diamond_layer_1.png](https://raw.githubusercontent.com/Crystal-Nest/leathered-boots/refs/heads/1.20.4/common/src/main/resources/assets/minecraft/textures/models/armor/leathered_diamond_layer_1.png) and rename it as stated above and place it under the specified folder.  
   If instead your custom armor boots texture does not fit with the Vanilla shape, you need to create your own dyeable texture in gray scale for your leathered boots.
+</details>
