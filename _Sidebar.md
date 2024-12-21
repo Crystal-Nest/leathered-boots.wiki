@@ -29,3 +29,7 @@
   - [Since 1.21](https://github.com/Crystal-Nest/leathered-boots/wiki/Server-resourcessince-121-1)
   - [Since 1.20](https://github.com/Crystal-Nest/leathered-boots/wiki/Server-resources#since-120-1)
   - [Before 1.20](https://github.com/Crystal-Nest/leathered-boots/wiki/Server-resources#before-120-1)
+## [Armor Detail Bar compatibility](https://github.com/Crystal-Nest/leathered-boots/wiki/Detail-Armor-Bar-compatibility)
+* [What is Detail Armor Bar?](https://github.com/Crystal-Nest/leathered-boots/wiki/Detail-Armor-Bar-compatibility#what-is-detail-armor-bar)
+* [Detail Armor Bar API](https://github.com/Crystal-Nest/leathered-boots/wiki/Detail-Armor-Bar-compatibility#detail-armor-bar-api)
+* [Eased registration](https://github.com/Crystal-Nest/leathered-boots/wiki/Detail-Armor-Bar-compatibility#eased-registration)
