@@ -29,8 +29,218 @@ Under `resources/assets/mod_id/lang/` add at least a `en_us.json` file with the 
 <details>
   <summary><b>Since 1.21.4</b></summary>
 
-For each of your leathered boots added via the API, you need to add several item models.  
-WIP
+For each of your leathered boots added via the API, you need to add several item related files.
+
+First, you need the so-called "client items", located under `resources/assets/mod_id/items/`.  
+Your client item for your leathered boots must be named `leathered_custom_armor_material_boots.json` and should look like this:
+  <details>
+    <summary>Client item JSON</summary>
+
+```jsonc
+{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "mod_id:item/trim/quartz/leathered_custom_armor_material_boots_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -6265536
+            }
+          ]
+        },
+        "when": "minecraft:quartz"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "mod_id:item/trim/iron/leathered_custom_armor_material_boots_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -6265536
+            }
+          ]
+        },
+        "when": "minecraft:iron"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "mod_id:item/trim/netherite/leathered_custom_armor_material_boots_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -6265536
+            }
+          ]
+        },
+        "when": "minecraft:netherite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "mod_id:item/trim/redstone/leathered_custom_armor_material_boots_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -6265536
+            }
+          ]
+        },
+        "when": "minecraft:redstone"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "mod_id:item/trim/copper/leathered_custom_armor_material_boots_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -6265536
+            }
+          ]
+        },
+        "when": "minecraft:copper"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "mod_id:item/trim/gold/leathered_custom_armor_material_boots_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -6265536
+            }
+          ]
+        },
+        "when": "minecraft:gold"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "mod_id:item/trim/emerald/leathered_custom_armor_material_boots_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -6265536
+            }
+          ]
+        },
+        "when": "minecraft:emerald"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "mod_id:item/trim/diamond/leathered_custom_armor_material_boots_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -6265536
+            }
+          ]
+        },
+        "when": "minecraft:diamond"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "mod_id:item/trim/lapis/leathered_custom_armor_material_boots_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -6265536
+            }
+          ]
+        },
+        "when": "minecraft:lapis"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "mod_id:item/trim/amethyst/leathered_custom_armor_material_boots_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -6265536
+            }
+          ]
+        },
+        "when": "minecraft:amethyst"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "mod_id:item/trim/resin/leathered_custom_armor_material_boots_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -6265536
+            }
+          ]
+        },
+        "when": "minecraft:resin"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "mod_id:item/leathered_custom_armor_material_boots",
+      "tints": [
+        {
+          "type": "minecraft:dye",
+          "default": -6265536
+        }
+      ]
+    },
+    "property": "minecraft:trim_material"
+  }
+}
+```
+  </details>
+
+This tells Minecraft which model to use when rendering your item depending on the trim material variant, if any.
+
+Next up is the actual item base model, located under `resources/assets/models/item/` and called `leathered_custom_armor_material_boots.json`:
+  <details>
+    <summary>Base model JSON</summary>
+
+```jsonc
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "leathered_boots:item/leathered_boots_overlay",
+    "layer1": "mod_id:item/leathered_custom_armor_material_boots"
+  }
+}
+```
+  </details>
+
+This is the model used to render the boots item when no trim is applied.
+
+Finally, it's time to create the models for your trimmed boots item.  
+You need to create one for each trim material. Luckily, with the first done, the others are just a copy-paste with minor adjustments.  
+From here, every time you see `material` it must be replaced with the actual name of a trim material.  
+A generic trim model, located under `resources/assets/mod_id/models/item/trim/material/` and named `leathered_custom_armor_material_boots_trim.json`, looks like this:
+  <details>
+    <summary>Trim model JSON</summary>
+
+```jsonc
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "leathered_boots:item/leathered_boots_overlay",
+    "layer1": "mod_id:item/leathered_custom_armor_material_boots",
+    "layer2": "minecraft:trims/items/boots_trim_material"
+  }
+}
+```
+  </details>
+
+This is the model used to render the boots item when a trim made of the specified material is applied.  
+In Vanilla, the available trim materials are `quartz`, `iron`, `netherite`, `redstone`, `copper`, `gold`, `emerald`, `diamond`, `lapis`, `amethyst`, and `resin`, for a total of 11 trim materials. This means, once you're done, you must have a total of 11 trim models.
 </details>
 
 <details>
